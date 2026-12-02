@@ -36,7 +36,6 @@ Method | HTTP request | Description
 [**get_databases_presets**](DatabasesApi.md#get_databases_presets) | **GET** /api/v2/presets/dbs | Получение списка тарифов для баз данных
 [**perform_database_cluster_action**](DatabasesApi.md#perform_database_cluster_action) | **POST** /api/v1/databases/{db_cluster_id}/action | Выполнение действия над кластером базы данных
 [**restore_database_from_backup**](DatabasesApi.md#restore_database_from_backup) | **PUT** /api/v1/dbs/{db_id}/backups/{backup_id} | Восстановление базы данных из бэкапа
-[**restore_database_from_s3_backup**](DatabasesApi.md#restore_database_from_s3_backup) | **POST** /api/v2/databases/{db_id}/backups/{backup_id}/restore | Восстановление базы данных из S3-бэкапа
 [**update_database_auto_backups_settings**](DatabasesApi.md#update_database_auto_backups_settings) | **PATCH** /api/v1/dbs/{db_id}/auto-backups | Изменение настроек автобэкапов базы данных
 [**update_database_backup**](DatabasesApi.md#update_database_backup) | **PATCH** /api/v1/dbs/{db_id}/backups/{backup_id} | Изменение комментария к бэкапу базы данных
 [**update_database_cluster**](DatabasesApi.md#update_database_cluster) | **PATCH** /api/v1/databases/{db_cluster_id} | Изменение кластера базы данных
@@ -393,7 +392,7 @@ Name | Type | Description  | Notes
 
 Создание S3-бэкапа базы данных
 
-Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`, и восстановиться из нее нельзя. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.
+Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.
 
 ### Example
 
@@ -2696,88 +2695,6 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | База данных из бэкапа успешно восстановлена. |  -  |
-**400** |  |  -  |
-**401** |  |  -  |
-**403** |  |  -  |
-**404** |  |  -  |
-**409** |  |  -  |
-**429** |  |  -  |
-**500** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **restore_database_from_s3_backup**
-> restore_database_from_s3_backup(db_id, backup_id)
-
-Восстановление базы данных из S3-бэкапа
-
-Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups/{backup_id}/restore`.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом `success`.   Сразу после запуска кластер переходит в статус `backup_recovery`. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.
-
-### Example
-
-* Bearer (JWT) Authentication (Bearer):
-```python
-import time
-import os
-import timeweb_cloud_api
-from timeweb_cloud_api.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.timeweb.cloud
-# See configuration.py for a list of all supported configuration parameters.
-configuration = timeweb_cloud_api.Configuration(
-    host = "https://api.timeweb.cloud"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization (JWT): Bearer
-configuration = timeweb_cloud_api.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with timeweb_cloud_api.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = timeweb_cloud_api.DatabasesApi(api_client)
-    db_id = None # object | ID базы данных
-    backup_id = None # object | ID резервной копии в формате UUID
-
-    try:
-        # Восстановление базы данных из S3-бэкапа
-        api_instance.restore_database_from_s3_backup(db_id, backup_id)
-    except Exception as e:
-        print("Exception when calling DatabasesApi->restore_database_from_s3_backup: %s\n" % e)
-```
-
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **db_id** | [**object**](.md)| ID базы данных | 
- **backup_id** | [**object**](.md)| ID резервной копии в формате UUID | 
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**204** | Восстановление успешно запущено. Тело ответа пустое. |  -  |
 **400** |  |  -  |
 **401** |  |  -  |
 **403** |  |  -  |

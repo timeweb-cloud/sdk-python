@@ -693,11 +693,9 @@ docs/ResetAiSolutionChat200Response.md
 docs/Resource.md
 docs/ResourceTransfer.md
 docs/ResourceType.md
-docs/Resources.md
 docs/ResourcesListResult.md
 docs/ResourcesReadParams.md
 docs/ResourcesReadResult.md
-docs/ResourcesResponse.md
 docs/RestorePoint.md
 docs/RetrievalMode.md
 docs/RetrievalModeRef.md
@@ -1566,11 +1564,9 @@ test/test_reset_ai_solution_chat200_response.py
 test/test_resource.py
 test/test_resource_transfer.py
 test/test_resource_type.py
-test/test_resources.py
 test/test_resources_list_result.py
 test/test_resources_read_params.py
 test/test_resources_read_result.py
-test/test_resources_response.py
 test/test_restore_point.py
 test/test_retrieval_mode.py
 test/test_retrieval_mode_ref.py
@@ -2444,11 +2440,9 @@ timeweb_cloud_api/models/reset_ai_solution_chat200_response.py
 timeweb_cloud_api/models/resource.py
 timeweb_cloud_api/models/resource_transfer.py
 timeweb_cloud_api/models/resource_type.py
-timeweb_cloud_api/models/resources.py
 timeweb_cloud_api/models/resources_list_result.py
 timeweb_cloud_api/models/resources_read_params.py
 timeweb_cloud_api/models/resources_read_result.py
-timeweb_cloud_api/models/resources_response.py
 timeweb_cloud_api/models/restore_point.py
 timeweb_cloud_api/models/retrieval_mode.py
 timeweb_cloud_api/models/retrieval_mode_ref.py

@@ -16,7 +16,6 @@ Method | HTTP request | Description
 [**get_cluster_node_groups**](KubernetesApi.md#get_cluster_node_groups) | **GET** /api/v1/k8s/clusters/{cluster_id}/groups | Получение групп нод кластера
 [**get_cluster_nodes**](KubernetesApi.md#get_cluster_nodes) | **GET** /api/v1/k8s/clusters/{cluster_id}/nodes | Получение списка нод
 [**get_cluster_nodes_from_group**](KubernetesApi.md#get_cluster_nodes_from_group) | **GET** /api/v1/k8s/clusters/{cluster_id}/groups/{group_id}/nodes | Получение списка нод, принадлежащих группе
-[**get_cluster_resources**](KubernetesApi.md#get_cluster_resources) | **GET** /api/v1/k8s/clusters/{cluster_id}/resources | Получение ресурсов кластера
 [**get_clusters**](KubernetesApi.md#get_clusters) | **GET** /api/v1/k8s/clusters | Получение списка кластеров
 [**get_k8_s_network_drivers**](KubernetesApi.md#get_k8_s_network_drivers) | **GET** /api/v1/k8s/network-drivers | Получение списка сетевых драйверов k8s
 [**get_k8_s_versions**](KubernetesApi.md#get_k8_s_versions) | **GET** /api/v1/k8s/k8s-versions | Получение списка версий k8s
@@ -1015,88 +1014,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Список нод |  -  |
-**400** |  |  -  |
-**401** |  |  -  |
-**403** |  |  -  |
-**404** |  |  -  |
-**429** |  |  -  |
-**500** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **get_cluster_resources**
-> ResourcesResponse get_cluster_resources(cluster_id)
-
-Получение ресурсов кластера
-
-Устаревший метод, работает только для старых кластеров. \\  Чтобы получить ресурсы кластера, отправьте GET-запрос в `/api/v1/k8s/clusters/{cluster_id}/resources`.
-
-### Example
-
-* Bearer (JWT) Authentication (Bearer):
-```python
-import time
-import os
-import timeweb_cloud_api
-from timeweb_cloud_api.models.resources_response import ResourcesResponse
-from timeweb_cloud_api.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.timeweb.cloud
-# See configuration.py for a list of all supported configuration parameters.
-configuration = timeweb_cloud_api.Configuration(
-    host = "https://api.timeweb.cloud"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization (JWT): Bearer
-configuration = timeweb_cloud_api.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with timeweb_cloud_api.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = timeweb_cloud_api.KubernetesApi(api_client)
-    cluster_id = None # object | ID кластера
-
-    try:
-        # Получение ресурсов кластера
-        api_response = api_instance.get_cluster_resources(cluster_id)
-        print("The response of KubernetesApi->get_cluster_resources:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling KubernetesApi->get_cluster_resources: %s\n" % e)
-```
-
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **cluster_id** | [**object**](.md)| ID кластера | 
-
-### Return type
-
-[**ResourcesResponse**](ResourcesResponse.md)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Список ресурсов |  -  |
 **400** |  |  -  |
 **401** |  |  -  |
 **403** |  |  -  |

@@ -44,8 +44,6 @@ class TestClusterIn(unittest.TestCase):
                 k8s_version = None, 
                 availability_zone = spb-3, 
                 network_driver = kuberouter, 
-                is_ingress = None, 
-                is_k8s_dashboard = None, 
                 preset_id = None, 
                 configuration = timeweb_cloud_api.models.cluster_in_configuration.ClusterIn_configuration(
                     configurator_id = null, 

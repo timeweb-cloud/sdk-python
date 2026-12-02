@@ -35,8 +35,6 @@ class ClusterIn(BaseModel):
     k8s_version: Optional[Any] = Field(..., description="Версия Kubernetes")
     availability_zone: Optional[Any] = Field(None, description="Зона доступности")
     network_driver: Optional[Any] = Field(..., description="Тип используемого сетевого драйвера в кластере")
-    is_ingress: Optional[Any] = Field(None, description="Логическое значение, которое показывает, использовать ли Ingress в кластере")
-    is_k8s_dashboard: Optional[Any] = Field(None, description="Логическое значение, которое показывает, использовать ли Kubernetes Dashboard в кластере")
     preset_id: Optional[Any] = Field(None, description="ID тарифа мастер-ноды. Нельзя передавать вместе с `configuration`")
     configuration: Optional[ClusterInConfiguration] = None
     master_nodes_count: Optional[Any] = Field(None, description="Количество мастер нод")
@@ -46,7 +44,7 @@ class ClusterIn(BaseModel):
     maintenance_slot: Optional[ClusterInMaintenanceSlot] = None
     oidc_provider: Optional[ClusterInOidcProvider] = None
     cluster_network_cidr: Optional[ClusterInClusterNetworkCidr] = None
-    __properties = ["name", "description", "k8s_version", "availability_zone", "network_driver", "is_ingress", "is_k8s_dashboard", "preset_id", "configuration", "master_nodes_count", "worker_groups", "network_id", "project_id", "maintenance_slot", "oidc_provider", "cluster_network_cidr"]
+    __properties = ["name", "description", "k8s_version", "availability_zone", "network_driver", "preset_id", "configuration", "master_nodes_count", "worker_groups", "network_id", "project_id", "maintenance_slot", "oidc_provider", "cluster_network_cidr"]
 
     @validator('availability_zone')
     def availability_zone_validate_enum(cls, value):
@@ -129,16 +127,6 @@ class ClusterIn(BaseModel):
         if self.network_driver is None and "network_driver" in self.__fields_set__:
             _dict['network_driver'] = None
 
-        # set to None if is_ingress (nullable) is None
-        # and __fields_set__ contains the field
-        if self.is_ingress is None and "is_ingress" in self.__fields_set__:
-            _dict['is_ingress'] = None
-
-        # set to None if is_k8s_dashboard (nullable) is None
-        # and __fields_set__ contains the field
-        if self.is_k8s_dashboard is None and "is_k8s_dashboard" in self.__fields_set__:
-            _dict['is_k8s_dashboard'] = None
-
         # set to None if preset_id (nullable) is None
         # and __fields_set__ contains the field
         if self.preset_id is None and "preset_id" in self.__fields_set__:
@@ -181,8 +169,6 @@ class ClusterIn(BaseModel):
             "k8s_version": obj.get("k8s_version"),
             "availability_zone": obj.get("availability_zone"),
             "network_driver": obj.get("network_driver"),
-            "is_ingress": obj.get("is_ingress"),
-            "is_k8s_dashboard": obj.get("is_k8s_dashboard"),
             "preset_id": obj.get("preset_id"),
             "configuration": ClusterInConfiguration.from_dict(obj.get("configuration")) if obj.get("configuration") is not None else None,
             "master_nodes_count": obj.get("master_nodes_count"),

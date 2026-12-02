@@ -726,9 +726,9 @@ class DatabasesApi(object):
 
     @validate_arguments
     def create_database_s3_backup(self, db_id : Annotated[Any, Field(..., description="ID базы данных")], create_s3_backup : Optional[CreateS3Backup] = None, **kwargs) -> CreateDatabaseS3Backup201Response:  # noqa: E501
-        """Создание S3-бэкапа базы данных  # noqa: E501
+        """(Deprecated) Создание S3-бэкапа базы данных  # noqa: E501
 
-        Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`, и восстановиться из нее нельзя. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.  # noqa: E501
+        Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -757,9 +757,9 @@ class DatabasesApi(object):
 
     @validate_arguments
     def create_database_s3_backup_with_http_info(self, db_id : Annotated[Any, Field(..., description="ID базы данных")], create_s3_backup : Optional[CreateS3Backup] = None, **kwargs) -> ApiResponse:  # noqa: E501
-        """Создание S3-бэкапа базы данных  # noqa: E501
+        """(Deprecated) Создание S3-бэкапа базы данных  # noqa: E501
 
-        Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`, и восстановиться из нее нельзя. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.  # noqa: E501
+        Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups`.   Тело запроса необязательно: единственное поле `comment` можно не передавать. Тело ответа будет представлять собой объект JSON с ключом `backup`.   Копия создается асинхронно. Пока она создается, ее статус — `running`. Дождитесь статуса `success`, опрашивая `/api/v2/databases/{db_id}/backups/{backup_id}`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -794,6 +794,8 @@ class DatabasesApi(object):
                  returns the request thread.
         :rtype: tuple(CreateDatabaseS3Backup201Response, status_code(int), headers(HTTPHeaderDict))
         """
+
+        warnings.warn("POST /api/v2/databases/{db_id}/backups is deprecated.", DeprecationWarning)
 
         _params = locals()
 
@@ -4870,151 +4872,6 @@ class DatabasesApi(object):
 
         return self.api_client.call_api(
             '/api/v1/dbs/{db_id}/backups/{backup_id}', 'PUT',
-            _path_params,
-            _query_params,
-            _header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            response_types_map=_response_types_map,
-            auth_settings=_auth_settings,
-            async_req=_params.get('async_req'),
-            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
-            _preload_content=_params.get('_preload_content', True),
-            _request_timeout=_params.get('_request_timeout'),
-            collection_formats=_collection_formats,
-            _request_auth=_params.get('_request_auth'))
-
-    @validate_arguments
-    def restore_database_from_s3_backup(self, db_id : Annotated[Any, Field(..., description="ID базы данных")], backup_id : Annotated[Any, Field(..., description="ID резервной копии в формате UUID")], **kwargs) -> None:  # noqa: E501
-        """Восстановление базы данных из S3-бэкапа  # noqa: E501
-
-        Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups/{backup_id}/restore`.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом `success`.   Сразу после запуска кластер переходит в статус `backup_recovery`. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.  # noqa: E501
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.restore_database_from_s3_backup(db_id, backup_id, async_req=True)
-        >>> result = thread.get()
-
-        :param db_id: ID базы данных (required)
-        :type db_id: object
-        :param backup_id: ID резервной копии в формате UUID (required)
-        :type backup_id: object
-        :param async_req: Whether to execute the request asynchronously.
-        :type async_req: bool, optional
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :return: Returns the result object.
-                 If the method is called asynchronously,
-                 returns the request thread.
-        :rtype: None
-        """
-        kwargs['_return_http_data_only'] = True
-        if '_preload_content' in kwargs:
-            raise ValueError("Error! Please call the restore_database_from_s3_backup_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data")
-        return self.restore_database_from_s3_backup_with_http_info(db_id, backup_id, **kwargs)  # noqa: E501
-
-    @validate_arguments
-    def restore_database_from_s3_backup_with_http_info(self, db_id : Annotated[Any, Field(..., description="ID базы данных")], backup_id : Annotated[Any, Field(..., description="ID резервной копии в формате UUID")], **kwargs) -> ApiResponse:  # noqa: E501
-        """Восстановление базы данных из S3-бэкапа  # noqa: E501
-
-        Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на `/api/v2/databases/{db_id}/backups/{backup_id}/restore`.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом `success`.   Сразу после запуска кластер переходит в статус `backup_recovery`. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.  # noqa: E501
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.restore_database_from_s3_backup_with_http_info(db_id, backup_id, async_req=True)
-        >>> result = thread.get()
-
-        :param db_id: ID базы данных (required)
-        :type db_id: object
-        :param backup_id: ID резервной копии в формате UUID (required)
-        :type backup_id: object
-        :param async_req: Whether to execute the request asynchronously.
-        :type async_req: bool, optional
-        :param _preload_content: if False, the ApiResponse.data will
-                                 be set to none and raw_data will store the 
-                                 HTTP response body without reading/decoding.
-                                 Default is True.
-        :type _preload_content: bool, optional
-        :param _return_http_data_only: response data instead of ApiResponse
-                                       object with status code, headers, etc
-        :type _return_http_data_only: bool, optional
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the authentication
-                              in the spec for a single request.
-        :type _request_auth: dict, optional
-        :type _content_type: string, optional: force content-type for the request
-        :return: Returns the result object.
-                 If the method is called asynchronously,
-                 returns the request thread.
-        :rtype: None
-        """
-
-        _params = locals()
-
-        _all_params = [
-            'db_id',
-            'backup_id'
-        ]
-        _all_params.extend(
-            [
-                'async_req',
-                '_return_http_data_only',
-                '_preload_content',
-                '_request_timeout',
-                '_request_auth',
-                '_content_type',
-                '_headers'
-            ]
-        )
-
-        # validate the arguments
-        for _key, _val in _params['kwargs'].items():
-            if _key not in _all_params:
-                raise ApiTypeError(
-                    "Got an unexpected keyword argument '%s'"
-                    " to method restore_database_from_s3_backup" % _key
-                )
-            _params[_key] = _val
-        del _params['kwargs']
-
-        _collection_formats = {}
-
-        # process the path parameters
-        _path_params = {}
-        if _params['db_id']:
-            _path_params['db_id'] = _params['db_id']
-
-        if _params['backup_id']:
-            _path_params['backup_id'] = _params['backup_id']
-
-
-        # process the query parameters
-        _query_params = []
-        # process the header parameters
-        _header_params = dict(_params.get('_headers', {}))
-        # process the form parameters
-        _form_params = []
-        _files = {}
-        # process the body parameter
-        _body_params = None
-        # set the HTTP header `Accept`
-        _header_params['Accept'] = self.api_client.select_header_accept(
-            ['application/json'])  # noqa: E501
-
-        # authentication setting
-        _auth_settings = ['Bearer']  # noqa: E501
-
-        _response_types_map = {}
-
-        return self.api_client.call_api(
-            '/api/v2/databases/{db_id}/backups/{backup_id}/restore', 'POST',
             _path_params,
             _query_params,
             _header_params,

@@ -113,13 +113,6 @@ class TestKubernetesApi(unittest.TestCase):
         """
         pass
 
-    def test_get_cluster_resources(self):
-        """Test case for get_cluster_resources
-
-        Получение ресурсов кластера  # noqa: E501
-        """
-        pass
-
     def test_get_clusters(self):
         """Test case for get_clusters
 

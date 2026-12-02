@@ -253,13 +253,6 @@ class TestDatabasesApi(unittest.TestCase):
         """
         pass
 
-    def test_restore_database_from_s3_backup(self):
-        """Test case for restore_database_from_s3_backup
-
-        Восстановление базы данных из S3-бэкапа  # noqa: E501
-        """
-        pass
-
     def test_update_database_auto_backups_settings(self):
         """Test case for update_database_auto_backups_settings
 

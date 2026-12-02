@@ -28,7 +28,7 @@ class S3Backup(BaseModel):
     """
     id: Optional[Any] = Field(..., description="ID резервной копии в формате UUID.")
     name: Optional[Any] = Field(..., description="Название резервной копии. В текущей реализации всегда совпадает со значением `id`.")
-    status: Optional[Any] = Field(..., description="Статус резервной копии: `running` — копия создаётся, `success` — копия создана, `failed` — создать копию не удалось. Восстановить кластер можно только из копии со статусом `success`.")
+    status: Optional[Any] = Field(..., description="Статус резервной копии: `running` — копия создаётся, `success` — копия создана, `failed` — создать копию не удалось.")
     size: Optional[Any] = Field(..., description="Размер резервной копии в байтах.")
     progress: Optional[Any] = Field(..., description="Прогресс создания резервной копии, от 0 до 100.")
     type: Optional[Any] = Field(..., description="Тип резервной копии: `manual` — копия создана вручную, `auto` — копия создана по расписанию.")
