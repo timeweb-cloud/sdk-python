@@ -719,6 +719,7 @@ from timeweb_cloud_api.models.remove_ips import RemoveIps
 from timeweb_cloud_api.models.replica import Replica
 from timeweb_cloud_api.models.replica_disk import ReplicaDisk
 from timeweb_cloud_api.models.repositories_response import RepositoriesResponse
+from timeweb_cloud_api.models.repositories_tags_response import RepositoriesTagsResponse
 from timeweb_cloud_api.models.repository import Repository
 from timeweb_cloud_api.models.reset_ai_solution_chat import ResetAiSolutionChat
 from timeweb_cloud_api.models.reset_ai_solution_chat200_response import ResetAiSolutionChat200Response
@@ -729,6 +730,11 @@ from timeweb_cloud_api.models.resources_list_result import ResourcesListResult
 from timeweb_cloud_api.models.resources_read_params import ResourcesReadParams
 from timeweb_cloud_api.models.resources_read_result import ResourcesReadResult
 from timeweb_cloud_api.models.restore_point import RestorePoint
+from timeweb_cloud_api.models.retention_rule_in import RetentionRuleIn
+from timeweb_cloud_api.models.retention_rule_out import RetentionRuleOut
+from timeweb_cloud_api.models.retention_rule_period import RetentionRulePeriod
+from timeweb_cloud_api.models.retention_rules_list_response import RetentionRulesListResponse
+from timeweb_cloud_api.models.retention_rules_response import RetentionRulesResponse
 from timeweb_cloud_api.models.retrieval_mode import RetrievalMode
 from timeweb_cloud_api.models.retrieval_mode_ref import RetrievalModeRef
 from timeweb_cloud_api.models.router_edit import RouterEdit
@@ -862,6 +868,7 @@ from timeweb_cloud_api.models.update_network_drive import UpdateNetworkDrive
 from timeweb_cloud_api.models.update_notification_settings_request import UpdateNotificationSettingsRequest
 from timeweb_cloud_api.models.update_person import UpdatePerson
 from timeweb_cloud_api.models.update_project import UpdateProject
+from timeweb_cloud_api.models.update_retention_rules_in import UpdateRetentionRulesIn
 from timeweb_cloud_api.models.update_rule import UpdateRule
 from timeweb_cloud_api.models.update_s3_backup import UpdateS3Backup
 from timeweb_cloud_api.models.update_server import UpdateServer

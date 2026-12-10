@@ -71,10 +71,31 @@ class TestContainerRegistryApi(unittest.TestCase):
         """
         pass
 
+    def test_get_registry_repositories_tags(self):
+        """Test case for get_registry_repositories_tags
+
+        Получение списка репозиториев и их тегов  # noqa: E501
+        """
+        pass
+
+    def test_get_registry_retention_rules(self):
+        """Test case for get_registry_retention_rules
+
+        Получение правил политики удаления образов  # noqa: E501
+        """
+        pass
+
     def test_update_registry(self):
         """Test case for update_registry
 
         Обновление информации о реестре  # noqa: E501
+        """
+        pass
+
+    def test_update_registry_retention_rules(self):
+        """Test case for update_registry_retention_rules
+
+        Сохранение правил политики удаления образов  # noqa: E501
         """
         pass
 

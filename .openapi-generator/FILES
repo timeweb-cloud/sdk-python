@@ -687,6 +687,7 @@ docs/RemoveIps.md
 docs/Replica.md
 docs/ReplicaDisk.md
 docs/RepositoriesResponse.md
+docs/RepositoriesTagsResponse.md
 docs/Repository.md
 docs/ResetAiSolutionChat.md
 docs/ResetAiSolutionChat200Response.md
@@ -697,6 +698,11 @@ docs/ResourcesListResult.md
 docs/ResourcesReadParams.md
 docs/ResourcesReadResult.md
 docs/RestorePoint.md
+docs/RetentionRuleIn.md
+docs/RetentionRuleOut.md
+docs/RetentionRulePeriod.md
+docs/RetentionRulesListResponse.md
+docs/RetentionRulesResponse.md
 docs/RetrievalMode.md
 docs/RetrievalModeRef.md
 docs/RouterEdit.md
@@ -834,6 +840,7 @@ docs/UpdateNetworkDrive.md
 docs/UpdateNotificationSettingsRequest.md
 docs/UpdatePerson.md
 docs/UpdateProject.md
+docs/UpdateRetentionRulesIn.md
 docs/UpdateRule.md
 docs/UpdateS3Backup.md
 docs/UpdateServer.md
@@ -1558,6 +1565,7 @@ test/test_remove_ips.py
 test/test_replica.py
 test/test_replica_disk.py
 test/test_repositories_response.py
+test/test_repositories_tags_response.py
 test/test_repository.py
 test/test_reset_ai_solution_chat.py
 test/test_reset_ai_solution_chat200_response.py
@@ -1568,6 +1576,11 @@ test/test_resources_list_result.py
 test/test_resources_read_params.py
 test/test_resources_read_result.py
 test/test_restore_point.py
+test/test_retention_rule_in.py
+test/test_retention_rule_out.py
+test/test_retention_rule_period.py
+test/test_retention_rules_list_response.py
+test/test_retention_rules_response.py
 test/test_retrieval_mode.py
 test/test_retrieval_mode_ref.py
 test/test_router_edit.py
@@ -1704,6 +1717,7 @@ test/test_update_network_drive.py
 test/test_update_notification_settings_request.py
 test/test_update_person.py
 test/test_update_project.py
+test/test_update_retention_rules_in.py
 test/test_update_rule.py
 test/test_update_s3_backup.py
 test/test_update_server.py
@@ -2434,6 +2448,7 @@ timeweb_cloud_api/models/remove_ips.py
 timeweb_cloud_api/models/replica.py
 timeweb_cloud_api/models/replica_disk.py
 timeweb_cloud_api/models/repositories_response.py
+timeweb_cloud_api/models/repositories_tags_response.py
 timeweb_cloud_api/models/repository.py
 timeweb_cloud_api/models/reset_ai_solution_chat.py
 timeweb_cloud_api/models/reset_ai_solution_chat200_response.py
@@ -2444,6 +2459,11 @@ timeweb_cloud_api/models/resources_list_result.py
 timeweb_cloud_api/models/resources_read_params.py
 timeweb_cloud_api/models/resources_read_result.py
 timeweb_cloud_api/models/restore_point.py
+timeweb_cloud_api/models/retention_rule_in.py
+timeweb_cloud_api/models/retention_rule_out.py
+timeweb_cloud_api/models/retention_rule_period.py
+timeweb_cloud_api/models/retention_rules_list_response.py
+timeweb_cloud_api/models/retention_rules_response.py
 timeweb_cloud_api/models/retrieval_mode.py
 timeweb_cloud_api/models/retrieval_mode_ref.py
 timeweb_cloud_api/models/router_edit.py
@@ -2576,6 +2596,7 @@ timeweb_cloud_api/models/update_network_drive.py
 timeweb_cloud_api/models/update_notification_settings_request.py
 timeweb_cloud_api/models/update_person.py
 timeweb_cloud_api/models/update_project.py
+timeweb_cloud_api/models/update_retention_rules_in.py
 timeweb_cloud_api/models/update_rule.py
 timeweb_cloud_api/models/update_s3_backup.py
 timeweb_cloud_api/models/update_server.py
