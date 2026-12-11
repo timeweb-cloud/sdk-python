@@ -383,6 +383,8 @@ docs/ForwardingOutgoingIsDisabled.md
 docs/ForwardingOutgoingIsEnabled.md
 docs/Frameworks.md
 docs/Free.md
+docs/GcScanOut.md
+docs/GcScansListResponse.md
 docs/GetAccountStatus200Response.md
 docs/GetAgentBotMaxBots200Response.md
 docs/GetAgentBotMaxBots200ResponseMeta.md
@@ -610,6 +612,7 @@ docs/MailboxesBatchV2.md
 docs/MasterPresetOutApi.md
 docs/Meta.md
 docs/Meta1.md
+docs/Meta2.md
 docs/Model.md
 docs/ModelBatch.md
 docs/ModelParamInfo.md
@@ -766,6 +769,7 @@ docs/SpamFilterIsEnabled.md
 docs/SpamProtectionIsDisabled.md
 docs/SpamProtectionIsEnabled.md
 docs/SshKey.md
+docs/StartGcScanResponse.md
 docs/StaticRouteIn.md
 docs/StaticRouteOut.md
 docs/StaticRouteResponse.md
@@ -1261,6 +1265,8 @@ test/test_forwarding_outgoing_is_disabled.py
 test/test_forwarding_outgoing_is_enabled.py
 test/test_frameworks.py
 test/test_free.py
+test/test_gc_scan_out.py
+test/test_gc_scans_list_response.py
 test/test_get_account_status200_response.py
 test/test_get_agent_bot_max_bots200_response.py
 test/test_get_agent_bot_max_bots200_response_meta.py
@@ -1488,6 +1494,7 @@ test/test_master_preset_out_api.py
 test/test_mcp_api.py
 test/test_meta.py
 test/test_meta1.py
+test/test_meta2.py
 test/test_model.py
 test/test_model_batch.py
 test/test_model_param_info.py
@@ -1644,6 +1651,7 @@ test/test_spam_protection_is_disabled.py
 test/test_spam_protection_is_enabled.py
 test/test_ssh_api.py
 test/test_ssh_key.py
+test/test_start_gc_scan_response.py
 test/test_static_route_in.py
 test/test_static_route_out.py
 test/test_static_route_response.py
@@ -2153,6 +2161,8 @@ timeweb_cloud_api/models/forwarding_outgoing_is_disabled.py
 timeweb_cloud_api/models/forwarding_outgoing_is_enabled.py
 timeweb_cloud_api/models/frameworks.py
 timeweb_cloud_api/models/free.py
+timeweb_cloud_api/models/gc_scan_out.py
+timeweb_cloud_api/models/gc_scans_list_response.py
 timeweb_cloud_api/models/get_account_status200_response.py
 timeweb_cloud_api/models/get_agent_bot_max_bots200_response.py
 timeweb_cloud_api/models/get_agent_bot_max_bots200_response_meta.py
@@ -2374,6 +2384,7 @@ timeweb_cloud_api/models/mailboxes_batch_v2.py
 timeweb_cloud_api/models/master_preset_out_api.py
 timeweb_cloud_api/models/meta.py
 timeweb_cloud_api/models/meta1.py
+timeweb_cloud_api/models/meta2.py
 timeweb_cloud_api/models/model.py
 timeweb_cloud_api/models/model_batch.py
 timeweb_cloud_api/models/model_param_info.py
@@ -2523,6 +2534,7 @@ timeweb_cloud_api/models/spam_filter_is_enabled.py
 timeweb_cloud_api/models/spam_protection_is_disabled.py
 timeweb_cloud_api/models/spam_protection_is_enabled.py
 timeweb_cloud_api/models/ssh_key.py
+timeweb_cloud_api/models/start_gc_scan_response.py
 timeweb_cloud_api/models/static_route_in.py
 timeweb_cloud_api/models/static_route_out.py
 timeweb_cloud_api/models/static_route_response.py

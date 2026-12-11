@@ -377,6 +377,8 @@ from timeweb_cloud_api.models.forwarding_outgoing_is_disabled import ForwardingO
 from timeweb_cloud_api.models.forwarding_outgoing_is_enabled import ForwardingOutgoingIsEnabled
 from timeweb_cloud_api.models.frameworks import Frameworks
 from timeweb_cloud_api.models.free import Free
+from timeweb_cloud_api.models.gc_scan_out import GcScanOut
+from timeweb_cloud_api.models.gc_scans_list_response import GcScansListResponse
 from timeweb_cloud_api.models.get_account_status200_response import GetAccountStatus200Response
 from timeweb_cloud_api.models.get_agent_bot_max_bots200_response import GetAgentBotMaxBots200Response
 from timeweb_cloud_api.models.get_agent_bot_max_bots200_response_meta import GetAgentBotMaxBots200ResponseMeta
@@ -598,6 +600,7 @@ from timeweb_cloud_api.models.mailboxes_batch_v2 import MailboxesBatchV2
 from timeweb_cloud_api.models.master_preset_out_api import MasterPresetOutApi
 from timeweb_cloud_api.models.meta import Meta
 from timeweb_cloud_api.models.meta1 import Meta1
+from timeweb_cloud_api.models.meta2 import Meta2
 from timeweb_cloud_api.models.model import Model
 from timeweb_cloud_api.models.model_batch import ModelBatch
 from timeweb_cloud_api.models.model_param_info import ModelParamInfo
@@ -747,6 +750,7 @@ from timeweb_cloud_api.models.spam_filter_is_enabled import SpamFilterIsEnabled
 from timeweb_cloud_api.models.spam_protection_is_disabled import SpamProtectionIsDisabled
 from timeweb_cloud_api.models.spam_protection_is_enabled import SpamProtectionIsEnabled
 from timeweb_cloud_api.models.ssh_key import SshKey
+from timeweb_cloud_api.models.start_gc_scan_response import StartGcScanResponse
 from timeweb_cloud_api.models.static_route_in import StaticRouteIn
 from timeweb_cloud_api.models.static_route_out import StaticRouteOut
 from timeweb_cloud_api.models.static_route_response import StaticRouteResponse

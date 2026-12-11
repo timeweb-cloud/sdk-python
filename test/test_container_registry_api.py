@@ -57,6 +57,20 @@ class TestContainerRegistryApi(unittest.TestCase):
         """
         pass
 
+    def test_get_registry_gc_scan_report(self):
+        """Test case for get_registry_gc_scan_report
+
+        Скачивание текстового отчёта сканирования реестра  # noqa: E501
+        """
+        pass
+
+    def test_get_registry_gc_scans(self):
+        """Test case for get_registry_gc_scans
+
+        Получение истории сканирований реестра  # noqa: E501
+        """
+        pass
+
     def test_get_registry_presets(self):
         """Test case for get_registry_presets
 
@@ -82,6 +96,13 @@ class TestContainerRegistryApi(unittest.TestCase):
         """Test case for get_registry_retention_rules
 
         Получение правил политики удаления образов  # noqa: E501
+        """
+        pass
+
+    def test_start_registry_gc_scan(self):
+        """Test case for start_registry_gc_scan
+
+        Запуск ручного сканирования реестра  # noqa: E501
         """
         pass
 
